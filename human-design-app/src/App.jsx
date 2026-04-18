@@ -208,6 +208,420 @@ function StatPill({ label, value, color }) {
   );
 }
 
+// ── B2B Marketing Page ──────────────────────────────────────
+function B2BPage({ onBack }) {
+  const [formData, setFormData] = useState({company:"",contact:"",email:"",size:"",service:"",message:""});
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleField = (k, v) => setFormData(f => ({...f, [k]: v}));
+  const canSubmit = formData.company.trim() && formData.contact.trim() && formData.email.trim();
+
+  const BENEFITS = [
+    {icon:"🎯", title:"精準人才配置", color:C.teal,
+      desc:"透過能量類型深入了解每位成員的天賦與最佳角色，讓對的人做對的事，發揮最大效能。"},
+    {icon:"💬", title:"提升溝通效能", color:C.orange,
+      desc:"理解不同決策風格與溝通方式，從根本減少誤解與摩擦，打造高效能的協作文化。"},
+    {icon:"🌟", title:"領導力發展", color:C.gold,
+      desc:"幫助領導者認識自身設計，以真實力量帶領團隊，建立信任並激發每位成員的潛能。"},
+    {icon:"🔗", title:"強化團隊凝聚力", color:C.olive,
+      desc:"建立互相理解與尊重的團隊文化，讓差異成為優勢，降低衝突、增進向心力。"},
+  ];
+
+  const USE_CASES = [
+    {icon:"👥", title:"人才招募評估", color:C.teal,
+      desc:"在招募流程中融入人類圖洞察，了解候選人的能量特質與決策風格，找到最適合團隊的夥伴。"},
+    {icon:"🏕️", title:"團隊建設工作坊", color:C.orange,
+      desc:"半天或全天的互動式工作坊，讓成員彼此深度了解，以能量圖為基礎建立真正的連結。"},
+    {icon:"🚀", title:"領導力培訓課程", color:C.blue,
+      desc:"為主管與經理人設計的專屬培訓，幫助領導者發現自身設計，提升帶領團隊的效能與影響力。"},
+  ];
+
+  const HOW_IT_WORKS = [
+    {step:"01", title:"需求諮詢", desc:"與顧問深入了解團隊現況、目標與挑戰，量身規劃最適合的方案。", color:C.teal},
+    {step:"02", title:"資料蒐集", desc:"收集團隊成員出生資料，產生個人人類圖與整體團隊動態分析。", color:C.orange},
+    {step:"03", title:"專業解讀", desc:"顧問為每位成員及整體團隊提供深度解讀報告，揭示合作模式。", color:C.blue},
+    {step:"04", title:"工作坊實踐", desc:"以人類圖為基礎設計客製化工作坊，將洞見轉化為實際行動改變。", color:C.olive},
+  ];
+
+  const PLANS = [
+    {name:"探索方案", size:"5人以下", price:"NT$15,000", unit:"/次", color:C.teal, popular:false,
+      features:["個人人類圖報告 × 5份","2小時線上解讀課程","團隊動態分析摘要","電子版報告檔案"]},
+    {name:"成長方案", size:"6–20人", price:"NT$38,000", unit:"/次", color:C.orange, popular:true,
+      features:["個人人類圖報告 × 20份","半天工作坊（4小時）","完整團隊動態分析報告","1個月後續顧問支援","客製化工作坊手冊"]},
+    {name:"企業方案", size:"21人以上", price:"客製報價", unit:"", color:C.blue, popular:false,
+      features:["無限制人數解讀報告","全天工作坊（8小時）","完整組織診斷分析","3個月顧問支援","領導力培訓課程","季度追蹤回顧"]},
+  ];
+
+  const TESTIMONIALS = [
+    {quote:"透過人類圖工作坊，我們的跨部門溝通效率大幅提升，成員之間的誤解明顯減少，協作氛圍也變得更融洽。",
+      name:"張明惠", title:"人力資源總監", company:"某上市科技公司", color:C.teal},
+    {quote:"了解每個人的決策風格和能量類型之後，我們的會議品質改善了很多，每個人都更清楚自己的角色與貢獻。",
+      name:"李志宏", title:"執行長", company:"某管理顧問公司", color:C.orange},
+  ];
+
+  return (
+    <div style={{position:"relative",zIndex:1}}>
+      {/* Hero */}
+      <section style={{maxWidth:860,margin:"0 auto",padding:"48px 24px 40px",textAlign:"center"}}>
+        <div className="fade-in" style={{display:"inline-flex",alignItems:"center",gap:8,
+          background:"rgba(255,255,255,0.6)",border:`1px solid ${C.warm}`,
+          borderRadius:30,padding:"6px 20px",marginBottom:20}}>
+          <span style={{width:7,height:7,borderRadius:"50%",background:C.orange,display:"block"}}/>
+          <span style={{fontSize:13,color:C.muted,letterSpacing:"0.1em"}}>企業方案 · B2B 行銷團隊服務</span>
+        </div>
+        <h2 className="fade-in" style={{animationDelay:"0.1s",
+          fontSize:"clamp(24px,4.5vw,42px)",fontFamily:"'Noto Serif TC',serif",
+          fontWeight:700,lineHeight:1.3,marginBottom:16,
+          background:`linear-gradient(135deg,${C.tealDark},${C.blue})`,
+          WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>
+          為你的企業團隊<br/>解鎖人類圖的力量
+        </h2>
+        <p className="fade-in" style={{animationDelay:"0.2s",fontSize:17,color:C.muted,
+          lineHeight:1.8,maxWidth:600,margin:"0 auto 32px"}}>
+          透過人類圖深度了解團隊動態、優化溝通效能，<br/>
+          讓每位成員在最適合的位置發揮獨特天賦。
+        </p>
+        <div className="fade-in" style={{animationDelay:"0.3s",display:"flex",gap:14,
+          justifyContent:"center",flexWrap:"wrap"}}>
+          <a href="#plans" style={{display:"inline-block",padding:"16px 36px",
+            background:`linear-gradient(135deg,${C.teal},${C.tealDark})`,
+            color:"#fff",border:"none",borderRadius:14,
+            fontSize:16,fontWeight:700,letterSpacing:"0.04em",
+            boxShadow:`0 6px 22px ${C.teal}44`,textDecoration:"none",
+            transition:"all 0.2s"}}>探索企業方案</a>
+          <a href="#contact" style={{display:"inline-block",padding:"16px 36px",
+            background:"rgba(255,255,255,0.72)",backdropFilter:"blur(12px)",
+            color:C.teal,border:`1.5px solid ${C.teal}50`,borderRadius:14,
+            fontSize:16,fontWeight:700,letterSpacing:"0.04em",textDecoration:"none"}}>預約免費諮詢</a>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section style={{maxWidth:900,margin:"0 auto",padding:"0 24px 52px"}}>
+        <div className="fade-in rg" style={{animationDelay:"0.35s",
+          display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:16}}>
+          {[
+            {value:"300+", label:"服務企業數", color:C.teal},
+            {value:"5,000+", label:"解讀人次", color:C.orange},
+            {value:"98%", label:"客戶滿意度", color:C.olive},
+            {value:"12", label:"客製化方案", color:C.blue},
+          ].map(s => (
+            <div key={s.label} style={{
+              background:"rgba(255,255,255,0.72)",backdropFilter:"blur(12px)",
+              border:"1px solid rgba(255,255,255,0.9)",borderTop:`3px solid ${s.color}`,
+              borderRadius:16,padding:"20px 16px",textAlign:"center",
+              boxShadow:"0 4px 20px rgba(58,50,40,0.07)"}}>
+              <p style={{fontSize:"clamp(22px,3vw,32px)",fontWeight:700,color:s.color,
+                fontFamily:"'Noto Serif TC',serif",marginBottom:6}}>{s.value}</p>
+              <p style={{fontSize:13,color:C.muted,letterSpacing:"0.06em"}}>{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section style={{maxWidth:1060,margin:"0 auto",padding:"0 24px 60px"}}>
+        <div style={{textAlign:"center",marginBottom:36}}>
+          <p style={{fontSize:13,fontWeight:700,color:C.muted,letterSpacing:"0.12em",marginBottom:8}}>
+            核心價值
+          </p>
+          <h3 style={{fontSize:"clamp(20px,3.5vw,30px)",fontFamily:"'Noto Serif TC',serif",
+            fontWeight:700,color:C.text}}>人類圖為團隊帶來的改變</h3>
+        </div>
+        <div className="rg" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:20}}>
+          {BENEFITS.map(b => (
+            <div key={b.title} style={{
+              background:"rgba(255,255,255,0.72)",backdropFilter:"blur(12px)",
+              border:"1px solid rgba(255,255,255,0.9)",borderTop:`3px solid ${b.color}`,
+              borderRadius:20,padding:"28px 26px",
+              boxShadow:"0 4px 20px rgba(58,50,40,0.07)"}}>
+              <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:14}}>
+                <div style={{width:48,height:48,borderRadius:14,
+                  background:`${b.color}14`,border:`1.5px solid ${b.color}30`,
+                  display:"flex",alignItems:"center",justifyContent:"center",fontSize:22}}>
+                  {b.icon}
+                </div>
+                <h4 style={{fontSize:18,fontWeight:700,color:b.color}}>{b.title}</h4>
+              </div>
+              <p style={{fontSize:15,color:C.muted,lineHeight:1.85}}>{b.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Use Cases */}
+      <section style={{background:"rgba(255,255,255,0.38)",borderTop:`1px solid ${C.warm}30`,
+        borderBottom:`1px solid ${C.warm}30`,padding:"60px 24px",marginBottom:60}}>
+        <div style={{maxWidth:1060,margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:36}}>
+            <p style={{fontSize:13,fontWeight:700,color:C.muted,letterSpacing:"0.12em",marginBottom:8}}>
+              應用場景
+            </p>
+            <h3 style={{fontSize:"clamp(20px,3.5vw,30px)",fontFamily:"'Noto Serif TC',serif",
+              fontWeight:700,color:C.text}}>適合各種企業需求</h3>
+          </div>
+          <div className="rg" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:20}}>
+            {USE_CASES.map(u => (
+              <div key={u.title} style={{
+                background:"rgba(255,255,255,0.78)",backdropFilter:"blur(12px)",
+                border:"1px solid rgba(255,255,255,0.9)",
+                borderRadius:20,padding:"30px 24px",
+                boxShadow:"0 4px 20px rgba(58,50,40,0.07)"}}>
+                <div style={{width:52,height:52,borderRadius:16,
+                  background:`${u.color}14`,border:`1.5px solid ${u.color}30`,
+                  display:"flex",alignItems:"center",justifyContent:"center",
+                  fontSize:24,marginBottom:18}}>{u.icon}</div>
+                <h4 style={{fontSize:17,fontWeight:700,color:u.color,marginBottom:10}}>{u.title}</h4>
+                <p style={{fontSize:14,color:C.muted,lineHeight:1.85}}>{u.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section style={{maxWidth:1060,margin:"0 auto",padding:"0 24px 60px"}}>
+        <div style={{textAlign:"center",marginBottom:36}}>
+          <p style={{fontSize:13,fontWeight:700,color:C.muted,letterSpacing:"0.12em",marginBottom:8}}>
+            服務流程
+          </p>
+          <h3 style={{fontSize:"clamp(20px,3.5vw,30px)",fontFamily:"'Noto Serif TC',serif",
+            fontWeight:700,color:C.text}}>四步驟開啟團隊轉變</h3>
+        </div>
+        <div className="rg" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:16}}>
+          {HOW_IT_WORKS.map((h, i) => (
+            <div key={h.step} style={{
+              background:"rgba(255,255,255,0.72)",backdropFilter:"blur(12px)",
+              border:"1px solid rgba(255,255,255,0.9)",
+              borderRadius:18,padding:"24px 20px",position:"relative",
+              boxShadow:"0 4px 20px rgba(58,50,40,0.07)"}}>
+              {i < HOW_IT_WORKS.length - 1 && (
+                <div style={{position:"absolute",top:32,right:-9,
+                  width:18,height:2,background:`${h.color}50`,
+                  display:"none"}}/>
+              )}
+              <div style={{fontSize:30,fontWeight:700,color:`${h.color}30`,
+                fontFamily:"'Noto Serif TC',serif",marginBottom:12,
+                letterSpacing:"-0.02em"}}>{h.step}</div>
+              <div style={{width:36,height:3,background:h.color,borderRadius:2,marginBottom:14}}/>
+              <h4 style={{fontSize:16,fontWeight:700,color:C.text,marginBottom:10}}>{h.title}</h4>
+              <p style={{fontSize:13,color:C.muted,lineHeight:1.8}}>{h.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="plans" style={{background:"rgba(255,255,255,0.38)",
+        borderTop:`1px solid ${C.warm}30`,borderBottom:`1px solid ${C.warm}30`,
+        padding:"60px 24px",marginBottom:60}}>
+        <div style={{maxWidth:1060,margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:40}}>
+            <p style={{fontSize:13,fontWeight:700,color:C.muted,letterSpacing:"0.12em",marginBottom:8}}>
+              方案選擇
+            </p>
+            <h3 style={{fontSize:"clamp(20px,3.5vw,30px)",fontFamily:"'Noto Serif TC',serif",
+              fontWeight:700,color:C.text,marginBottom:10}}>適合你的企業規模</h3>
+            <p style={{fontSize:15,color:C.muted}}>所有方案皆提供免費諮詢，確認需求後再決定</p>
+          </div>
+          <div className="rg" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:20}}>
+            {PLANS.map(p => (
+              <div key={p.name} style={{
+                background: p.popular
+                  ? `linear-gradient(160deg,rgba(255,255,255,0.92),${p.color}08)`
+                  : "rgba(255,255,255,0.72)",
+                backdropFilter:"blur(12px)",
+                border: p.popular ? `2px solid ${p.color}60` : "1px solid rgba(255,255,255,0.9)",
+                borderTop:`4px solid ${p.color}`,
+                borderRadius:22,padding:"32px 26px",
+                boxShadow: p.popular
+                  ? `0 8px 32px ${p.color}22`
+                  : "0 4px 20px rgba(58,50,40,0.07)",
+                position:"relative"}}>
+                {p.popular && (
+                  <div style={{position:"absolute",top:-14,left:"50%",transform:"translateX(-50%)",
+                    background:`linear-gradient(135deg,${p.color},${C.gold})`,
+                    color:"#fff",fontSize:12,fontWeight:700,
+                    padding:"5px 18px",borderRadius:20,letterSpacing:"0.08em",
+                    whiteSpace:"nowrap"}}>最受歡迎</div>
+                )}
+                <p style={{fontSize:13,fontWeight:700,color:p.color,
+                  letterSpacing:"0.1em",marginBottom:6}}>{p.name}</p>
+                <p style={{fontSize:14,color:C.muted,marginBottom:18}}>{p.size}</p>
+                <div style={{display:"flex",alignItems:"baseline",gap:4,marginBottom:24}}>
+                  <span style={{fontSize:"clamp(22px,3vw,30px)",fontWeight:700,color:C.text,
+                    fontFamily:"'Noto Serif TC',serif"}}>{p.price}</span>
+                  <span style={{fontSize:14,color:C.muted}}>{p.unit}</span>
+                </div>
+                <div style={{borderTop:`1px solid ${p.color}20`,paddingTop:20,marginBottom:24}}>
+                  {p.features.map(f => (
+                    <div key={f} style={{display:"flex",gap:10,marginBottom:10}}>
+                      <span style={{color:p.color,fontWeight:700,fontSize:15,flexShrink:0}}>✓</span>
+                      <span style={{fontSize:14,color:C.muted,lineHeight:1.6}}>{f}</span>
+                    </div>
+                  ))}
+                </div>
+                <a href="#contact" style={{display:"block",textAlign:"center",
+                  padding:"13px 20px",borderRadius:12,
+                  background: p.popular
+                    ? `linear-gradient(135deg,${p.color},${C.tealDark})`
+                    : "transparent",
+                  color: p.popular ? "#fff" : p.color,
+                  border: p.popular ? "none" : `1.5px solid ${p.color}60`,
+                  fontSize:15,fontWeight:700,textDecoration:"none",
+                  boxShadow: p.popular ? `0 4px 16px ${p.color}33` : "none"}}>
+                  {p.price === "客製報價" ? "聯絡我們" : "立即諮詢"}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section style={{maxWidth:860,margin:"0 auto",padding:"0 24px 60px"}}>
+        <div style={{textAlign:"center",marginBottom:36}}>
+          <p style={{fontSize:13,fontWeight:700,color:C.muted,letterSpacing:"0.12em",marginBottom:8}}>
+            客戶見證
+          </p>
+          <h3 style={{fontSize:"clamp(20px,3.5vw,30px)",fontFamily:"'Noto Serif TC',serif",
+            fontWeight:700,color:C.text}}>他們的改變，就是我們的成果</h3>
+        </div>
+        <div className="rg" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:20}}>
+          {TESTIMONIALS.map(t => (
+            <div key={t.name} style={{
+              background:"rgba(255,255,255,0.72)",backdropFilter:"blur(12px)",
+              border:"1px solid rgba(255,255,255,0.9)",borderLeft:`4px solid ${t.color}`,
+              borderRadius:20,padding:"28px 26px",
+              boxShadow:"0 4px 20px rgba(58,50,40,0.07)"}}>
+              <p style={{fontSize:34,color:`${t.color}40`,fontFamily:"Georgia,serif",
+                lineHeight:1,marginBottom:12}}>"</p>
+              <p style={{fontSize:15,color:C.text,lineHeight:1.85,marginBottom:20,
+                fontStyle:"italic"}}>{t.quote}</p>
+              <div style={{display:"flex",gap:12,alignItems:"center"}}>
+                <div style={{width:40,height:40,borderRadius:"50%",
+                  background:`${t.color}18`,border:`2px solid ${t.color}40`,
+                  display:"flex",alignItems:"center",justifyContent:"center",
+                  fontSize:16,fontWeight:700,color:t.color}}>
+                  {t.name[0]}
+                </div>
+                <div>
+                  <p style={{fontSize:14,fontWeight:700,color:C.text}}>{t.name}</p>
+                  <p style={{fontSize:12,color:C.muted}}>{t.title} · {t.company}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact Form */}
+      <section id="contact" style={{maxWidth:640,margin:"0 auto",padding:"0 24px 80px"}}>
+        <div style={{
+          background:"rgba(255,255,255,0.78)",backdropFilter:"blur(16px)",
+          border:"1px solid rgba(255,255,255,0.9)",borderTop:`3px solid ${C.teal}`,
+          borderRadius:22,padding:"40px 36px",
+          boxShadow:"0 4px 28px rgba(58,50,40,0.09)"}}>
+          <div style={{textAlign:"center",marginBottom:32}}>
+            <p style={{fontSize:13,fontWeight:700,color:C.muted,letterSpacing:"0.12em",marginBottom:8}}>
+              聯絡我們
+            </p>
+            <h3 style={{fontSize:"clamp(18px,3vw,26px)",fontFamily:"'Noto Serif TC',serif",
+              fontWeight:700,color:C.text,marginBottom:8}}>預約免費諮詢</h3>
+            <p style={{fontSize:14,color:C.muted}}>填寫以下資訊，顧問將於 1 個工作天內與您聯繫</p>
+          </div>
+
+          {submitted ? (
+            <div style={{textAlign:"center",padding:"32px 0"}}>
+              <div style={{fontSize:48,marginBottom:16}}>✦</div>
+              <h4 style={{fontSize:20,fontWeight:700,color:C.teal,marginBottom:10}}>感謝您的來信！</h4>
+              <p style={{fontSize:15,color:C.muted,lineHeight:1.8}}>
+                我們已收到您的資訊，<br/>顧問將於 1 個工作天內與您聯繫。
+              </p>
+            </div>
+          ) : (
+            <>
+              {[
+                {key:"company", label:"公司名稱", placeholder:"例如：創新科技有限公司", type:"text", required:true},
+                {key:"contact", label:"聯絡人姓名", placeholder:"您的姓名", type:"text", required:true},
+                {key:"email", label:"電子郵件", placeholder:"example@company.com", type:"email", required:true},
+              ].map(f => (
+                <div key={f.key} style={{marginBottom:20}}>
+                  <p style={{fontSize:13,fontWeight:700,color:C.muted,
+                    letterSpacing:"0.1em",marginBottom:8}}>
+                    {f.label}{f.required && <span style={{color:C.orange}}> *</span>}
+                  </p>
+                  <input type={f.type} placeholder={f.placeholder}
+                    value={formData[f.key]}
+                    onChange={e => handleField(f.key, e.target.value)}/>
+                </div>
+              ))}
+
+              <div style={{marginBottom:20}}>
+                <p style={{fontSize:13,fontWeight:700,color:C.muted,
+                  letterSpacing:"0.1em",marginBottom:8}}>團隊人數</p>
+                <select value={formData.size} onChange={e => handleField("size", e.target.value)}
+                  style={{width:"100%",padding:"16px 18px",
+                    background:"rgba(255,255,255,0.88)",
+                    border:`2px solid ${C.warm}`,borderRadius:14,
+                    fontSize:16,fontFamily:"inherit",color:formData.size ? C.text : C.subtle,
+                    outline:"none",appearance:"none",cursor:"pointer"}}>
+                  <option value="">請選擇人數範圍</option>
+                  <option value="1-5">1–5 人</option>
+                  <option value="6-20">6–20 人</option>
+                  <option value="21-50">21–50 人</option>
+                  <option value="51+">51 人以上</option>
+                </select>
+              </div>
+
+              <div style={{marginBottom:20}}>
+                <p style={{fontSize:13,fontWeight:700,color:C.muted,
+                  letterSpacing:"0.1em",marginBottom:8}}>感興趣的服務</p>
+                <div style={{display:"flex",flexWrap:"wrap",gap:10}}>
+                  {["人才招募評估","團隊建設工作坊","領導力培訓","組織文化診斷","其他"].map(s => (
+                    <button key={s} onClick={() => handleField("service", s)}
+                      style={{padding:"9px 18px",borderRadius:20,
+                        border:`1.5px solid ${formData.service===s ? C.teal : C.warm}`,
+                        background:formData.service===s ? `${C.teal}12` : "transparent",
+                        color:formData.service===s ? C.teal : C.muted,
+                        fontSize:14,fontWeight:600,fontFamily:"inherit",cursor:"pointer",
+                        transition:"all 0.18s"}}>
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{marginBottom:28}}>
+                <p style={{fontSize:13,fontWeight:700,color:C.muted,
+                  letterSpacing:"0.1em",marginBottom:8}}>留言說明</p>
+                <textarea placeholder="請描述您的需求或想了解的內容…"
+                  value={formData.message}
+                  onChange={e => handleField("message", e.target.value)}
+                  rows={4}
+                  style={{width:"100%",padding:"16px 18px",
+                    background:"rgba(255,255,255,0.88)",
+                    border:`2px solid ${C.warm}`,borderRadius:14,
+                    fontSize:16,fontFamily:"inherit",color:C.text,
+                    outline:"none",resize:"vertical",
+                    transition:"border-color 0.2s"}}/>
+              </div>
+
+              <button className="btn-main" disabled={!canSubmit}
+                onClick={() => setSubmitted(true)}>
+                ✦ 送出諮詢申請
+              </button>
+              <p style={{fontSize:12,color:C.subtle,textAlign:"center",marginTop:14}}>
+                * 標示為必填，您的資料將嚴格保密
+              </p>
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export default function App() {
   const [page, setPage] = useState("form");
   const [name, setName] = useState("");
@@ -231,6 +645,9 @@ export default function App() {
     setName(""); setDate(""); setTime(""); setPlace("");
   };
 
+  const isB2B = page === "b2b";
+  const isResult = page === "result";
+
   return (
     <div style={{minHeight:"100vh", background:C.cream, color:C.text,
       fontFamily:"'Noto Sans TC','Noto Serif TC',Georgia,serif",
@@ -249,15 +666,16 @@ export default function App() {
         *{box-sizing:border-box;margin:0;padding:0;}
         .fade-in{animation:fadeUp 0.5s ease both;}
         @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-        input[type="text"],input[type="date"],input[type="time"]{
+        input[type="text"],input[type="date"],input[type="time"],input[type="email"]{
           width:100%;padding:16px 18px;
           background:rgba(255,255,255,0.88);
           border:2px solid ${C.warm};border-radius:14px;
           font-size:16px;font-family:inherit;color:${C.text};
           outline:none;transition:all 0.2s;
         }
-        input:focus{border-color:${C.teal};box-shadow:0 0 0 4px ${C.teal}18;}
-        input::placeholder{color:${C.subtle};}
+        input:focus,textarea:focus{border-color:${C.teal};box-shadow:0 0 0 4px ${C.teal}18;}
+        input::placeholder,textarea::placeholder{color:${C.subtle};}
+        textarea{font-family:inherit;}
         .btn-main{
           width:100%;padding:18px;
           background:linear-gradient(135deg,${C.teal},${C.tealDark});
@@ -282,24 +700,65 @@ export default function App() {
       `}</style>
 
       {/* Header */}
-      <header style={{textAlign:"center",padding:"44px 24px 0",position:"relative",zIndex:1}}>
-        <div className="fade-in" style={{display:"inline-flex",alignItems:"center",gap:8,
-          background:"rgba(255,255,255,0.6)",border:`1px solid ${C.warm}`,
-          borderRadius:30,padding:"6px 20px",marginBottom:18}}>
-          <span style={{width:7,height:7,borderRadius:"50%",background:C.teal,display:"block"}}/>
-          <span style={{fontSize:13,color:C.muted,letterSpacing:"0.1em"}}>自我對話卡組 · 人類圖解讀系統</span>
+      <header style={{padding:"32px 24px 0",position:"relative",zIndex:1}}>
+        <div style={{maxWidth:1100,margin:"0 auto",display:"flex",
+          alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:16}}>
+          {/* Logo / brand */}
+          <button onClick={reset} style={{background:"none",border:"none",cursor:"pointer",
+            padding:0,display:"flex",alignItems:"center",gap:10}}>
+            <div style={{width:32,height:32,borderRadius:"50%",
+              background:`linear-gradient(135deg,${C.teal},${C.blue})`,
+              display:"flex",alignItems:"center",justifyContent:"center"}}>
+              <span style={{color:"#fff",fontSize:14,fontWeight:700}}>人</span>
+            </div>
+            <span style={{fontSize:16,fontWeight:700,color:C.text,
+              fontFamily:"'Noto Serif TC',serif",letterSpacing:"0.04em"}}>
+              人類圖解讀系統
+            </span>
+          </button>
+
+          {/* Nav */}
+          <nav style={{display:"flex",alignItems:"center",gap:12}}>
+            <button onClick={reset}
+              style={{background:"none",border:"none",cursor:"pointer",padding:"8px 16px",
+                fontSize:14,fontWeight:600,color:isB2B ? C.muted : C.teal,
+                fontFamily:"inherit",transition:"color 0.18s"}}>
+              個人解讀
+            </button>
+            <button onClick={() => setPage("b2b")}
+              style={{padding:"10px 22px",borderRadius:30,
+                background: isB2B
+                  ? `linear-gradient(135deg,${C.orange},${C.gold})`
+                  : `${C.orange}14`,
+                color: isB2B ? "#fff" : C.orange,
+                border: isB2B ? "none" : `1.5px solid ${C.orange}50`,
+                fontSize:14,fontWeight:700,fontFamily:"inherit",cursor:"pointer",
+                transition:"all 0.2s",letterSpacing:"0.04em",
+                boxShadow: isB2B ? `0 4px 16px ${C.orange}33` : "none"}}>
+              企業團隊方案
+            </button>
+          </nav>
         </div>
-        <h1 className="fade-in" style={{animationDelay:"0.1s",
-          fontSize:"clamp(26px,5vw,44px)",fontFamily:"'Noto Serif TC',serif",
-          fontWeight:700,lineHeight:1.25,
-          background:`linear-gradient(135deg,${C.tealDark},${C.blue})`,
-          WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>
-          探索你的人類圖
-        </h1>
-        <p className="fade-in" style={{animationDelay:"0.2s",color:C.muted,fontSize:15,marginTop:10}}>
-          輸入出生資料，揭開你獨一無二的能量藍圖
-        </p>
+
+        {/* Page title — only on personal pages */}
+        {!isB2B && !isResult && (
+          <div style={{textAlign:"center",padding:"28px 0 0"}}>
+            <h1 className="fade-in" style={{animationDelay:"0.1s",
+              fontSize:"clamp(26px,5vw,44px)",fontFamily:"'Noto Serif TC',serif",
+              fontWeight:700,lineHeight:1.25,
+              background:`linear-gradient(135deg,${C.tealDark},${C.blue})`,
+              WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>
+              探索你的人類圖
+            </h1>
+            <p className="fade-in" style={{animationDelay:"0.2s",color:C.muted,fontSize:15,marginTop:10}}>
+              輸入出生資料，揭開你獨一無二的能量藍圖
+            </p>
+          </div>
+        )}
       </header>
+
+      {/* ══ B2B ══ */}
+      {page === "b2b" && <B2BPage onBack={reset}/>}
 
       {/* ══ FORM ══ */}
       {page === "form" && (
